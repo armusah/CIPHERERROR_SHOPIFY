@@ -1,0 +1,67 @@
+<style>
+  .order-page { margin-top: 56px; max-width: 860px; margin-left: auto; margin-right: auto; padding: 60px 40px 80px; }
+  .order-page-header { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .order-page-title { font-family: var(--font-display); font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .order-page-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+  .order-items { border-top: 1px solid var(--border); margin-bottom: 40px; }
+  .order-item { display: grid; grid-template-columns: 80px 1fr auto; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .order-item-img { aspect-ratio: 3/4; background: var(--bg-light); overflow: hidden; }
+  .order-item-img img { width: 100%; height: 100%; object-fit: cover; }
+  .order-item-name { font-family: var(--font-display); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .order-item-variant { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .order-item-qty { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .order-item-price { font-family: var(--font-mono); font-size: 14px; font-weight: 700; }
+  .order-totals { max-width: 320px; margin-left: auto; }
+  .order-total-row { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .order-total-row.grand { font-weight: 700; font-size: 14px; }
+  .order-back { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: underline; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-top: 32px; }
+  .order-back:hover { color: var(--black); }
+  @media (max-width: 768px) { .order-page { padding: 40px 16px 60px; } }
+</style>
+
+<div class="order-page">
+  <div class="order-page-header">
+    <h1 class="order-page-title">Order {{ order.name }}</h1>
+    <p class="order-page-meta">
+      Placed {{ order.created_at | date: '%B %d, %Y' }}
+      &nbsp;—&nbsp;
+      {{ order.fulfillment_status_label }}
+    </p>
+  </div>
+
+  <div class="order-items">
+    {% for line_item in order.line_items %}
+      <div class="order-item">
+        <div class="order-item-img">
+          {% if line_item.image %}
+            {{ line_item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: line_item.title }}
+          {% endif %}
+        </div>
+        <div>
+          <p class="order-item-name">{{ line_item.product.title | upcase }}</p>
+          <p class="order-item-variant">{{ line_item.variant.title }}</p>
+          <p class="order-item-qty">Qty: {{ line_item.quantity }}</p>
+        </div>
+        <span class="order-item-price">{{ line_item.final_line_price | money }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="order-totals">
+    <div class="order-total-row"><span>Subtotal</span><span>{{ order.subtotal_price | money }}</span></div>
+    <div class="order-total-row"><span>Shipping</span><span>{{ order.shipping_price | money }}</span></div>
+    {% if order.tax_price > 0 %}
+      <div class="order-total-row"><span>Tax</span><span>{{ order.tax_price | money }}</span></div>
+    {% endif %}
+    <div class="order-total-row grand"><span>Total</span><span>{{ order.total_price | money }}</span></div>
+  </div>
+
+  <a href="{{ routes.account_url }}" class="order-back">← Back to Account</a>
+</div>
+
+{% schema %}
+{
+  "name": "Order Page",
+  "settings": []
+}
+{% endschema %}

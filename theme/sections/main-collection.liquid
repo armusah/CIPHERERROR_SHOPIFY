@@ -1,0 +1,260 @@
+<style>
+  .collection-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 52px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .collection-filters {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .collection-filter-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: crosshair;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .collection-filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--black);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .collection-filter-btn.active { color: var(--black); }
+  .collection-filter-btn.active::after { transform: scaleX(1); }
+
+  .collection-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .collection-sort label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .collection-sort select {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 6px 28px 6px 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: crosshair;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23000'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+  }
+
+  .collection-grid-wrap { padding: 2px 40px 64px; }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: 2px;
+  }
+
+  .collection-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 40px 0 64px;
+  }
+  .pagination-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    color: var(--black);
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .pagination-btn:hover,
+  .pagination-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+  .pagination-btn.prev,
+  .pagination-btn.next { width: auto; padding: 0 16px; font-size: 11px; letter-spacing: 0.12em; }
+
+  .collection-empty {
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .collection-empty p {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .collection-empty a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1024px) {
+    .collection-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .collection-toolbar { padding: 0 16px; }
+    .collection-grid-wrap { padding: 2px 8px 48px; }
+    .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .collection-sort label { display: none; }
+  }
+</style>
+
+<div class="collection-toolbar">
+  <!-- Tag filters -->
+  <div class="collection-filters" role="tablist" aria-label="Filter by">
+    <button class="collection-filter-btn active" role="tab" data-tag="all">All</button>
+    {% for tag in collection.all_tags limit: 8 %}
+      <button class="collection-filter-btn" role="tab" data-tag="{{ tag | handleize }}">{{ tag }}</button>
+    {% endfor %}
+  </div>
+
+  <!-- Sort -->
+  <div class="collection-sort">
+    <label for="collection-sort-select">Sort</label>
+    <select id="collection-sort-select" onchange="window.location = this.value;" aria-label="Sort products">
+      <option value="{{ collection.url }}?sort_by=manual"
+        {% if collection.sort_by == 'manual' %}selected{% endif %}>Featured</option>
+      <option value="{{ collection.url }}?sort_by=best-selling"
+        {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+      <option value="{{ collection.url }}?sort_by=created-descending"
+        {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+      <option value="{{ collection.url }}?sort_by=price-ascending"
+        {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low → High</option>
+      <option value="{{ collection.url }}?sort_by=price-descending"
+        {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High → Low</option>
+    </select>
+  </div>
+</div>
+
+<div class="collection-grid-wrap">
+  {% paginate collection.products by section.settings.products_per_page %}
+
+    {% if collection.products.size > 0 %}
+      <div class="collection-grid" id="collection-grid">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if paginate.pages > 1 %}
+        <nav class="collection-pagination" aria-label="Pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="pagination-btn prev">← Prev</a>
+          {% endif %}
+
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="pagination-btn">{{ part.title }}</a>
+            {% elsif part.title == paginate.current_page %}
+              <span class="pagination-btn active" aria-current="page">{{ part.title }}</span>
+            {% else %}
+              <span class="pagination-btn" style="border:none;color:var(--muted);">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="pagination-btn next">Next →</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+    {% else %}
+      <div class="collection-empty">
+        <p>No products found in this collection.</p>
+        <a href="{{ routes.all_products_collection_url }}">Shop All →</a>
+      </div>
+    {% endif %}
+
+  {% endpaginate %}
+</div>
+
+<script>
+  // Tag filter (client-side)
+  document.querySelectorAll('.collection-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.tag;
+      document.querySelectorAll('.collection-filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      document.querySelectorAll('#collection-grid .product-card').forEach(card => {
+        if (tag === 'all') {
+          card.style.display = '';
+        } else {
+          const tags = card.dataset.tags || '';
+          card.style.display = tags.includes(tag) ? '' : 'none';
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "label": "Products per page"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns (desktop)",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" },
+        { "value": "5", "label": "5 columns" }
+      ],
+      "default": "4"
+    }
+  ]
+}
+{% endschema %}

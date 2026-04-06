@@ -1,0 +1,43 @@
+<style>
+  /* Uses same .account-page styles from main-login.liquid */
+</style>
+
+<div class="account-page">
+  <div class="account-box">
+    <h1 class="account-title">Create Account</h1>
+    <p class="account-sub">Join the error. Get early access to drops.</p>
+
+    {% form 'create_customer' %}
+      {% if form.errors %}
+        <div class="account-errors">{{ form.errors | default_errors }}</div>
+      {% endif %}
+      <div class="account-field">
+        <label class="account-label" for="FirstName">First Name</label>
+        <input type="text" name="customer[first_name]" id="FirstName" class="account-input" autocomplete="given-name">
+      </div>
+      <div class="account-field">
+        <label class="account-label" for="LastName">Last Name</label>
+        <input type="text" name="customer[last_name]" id="LastName" class="account-input" autocomplete="family-name">
+      </div>
+      <div class="account-field">
+        <label class="account-label" for="RegisterEmail">Email</label>
+        <input type="email" name="customer[email]" id="RegisterEmail" class="account-input" autocomplete="email" required>
+      </div>
+      <div class="account-field">
+        <label class="account-label" for="RegisterPassword">Password</label>
+        <input type="password" name="customer[password]" id="RegisterPassword" class="account-input" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="account-btn">Create Account →</button>
+      <div class="account-links">
+        <a href="{{ routes.account_login_url }}">Already have an account?</a>
+      </div>
+    {% endform %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Register Page",
+  "settings": []
+}
+{% endschema %}

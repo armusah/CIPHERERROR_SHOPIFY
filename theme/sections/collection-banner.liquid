@@ -1,0 +1,110 @@
+<style>
+  .collection-banner {
+    background: var(--dark);
+    color: #fff;
+    padding: 80px 40px 56px;
+    margin-top: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .collection-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(255,255,255,0.02) 40px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 39px,
+      rgba(255,255,255,0.02) 40px
+    );
+    pointer-events: none;
+  }
+  .collection-banner-inner { position: relative; z-index: 1; max-width: 640px; }
+  .collection-banner-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .collection-banner-kicker::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--red);
+  }
+  .collection-banner-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(32px, 5vw, 64px);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+  .collection-banner-desc {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+    max-width: 480px;
+  }
+  .collection-banner-count {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 768px) {
+    .collection-banner { padding: 60px 16px 40px; margin-top: 46px; }
+    .collection-banner-count { display: none; }
+  }
+</style>
+
+<div class="collection-banner">
+  {% if collection.image %}
+    <div style="position:absolute;inset:0;z-index:0;">
+      {{ collection.image | image_url: width: 1600
+        | image_tag: loading: 'eager', alt: collection.title,
+          style: 'width:100%;height:100%;object-fit:cover;opacity:0.18;'
+      }}
+    </div>
+  {% endif %}
+  <div class="collection-banner-inner">
+    <p class="collection-banner-kicker">{{ section.settings.kicker | default: 'ciphererror // SS26' }}</p>
+    <h1 class="collection-banner-title">{{ collection.title | upcase }}</h1>
+    {% if collection.description != blank %}
+      <p class="collection-banner-desc">{{ collection.description }}</p>
+    {% endif %}
+  </div>
+  <span class="collection-banner-count">
+    {{ collection.products_count }} PIECE{% if collection.products_count != 1 %}S{% endif %}
+  </span>
+</div>
+
+{% schema %}
+{
+  "name": "Collection Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker text",
+      "default": "ciphererror // SS26"
+    }
+  ]
+}
+{% endschema %}
