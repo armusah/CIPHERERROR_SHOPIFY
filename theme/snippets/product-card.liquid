@@ -1,0 +1,80 @@
+{% comment %}
+  Renders a product card.
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+<article class="product-card fade-up" itemscope itemtype="https://schema.org/Product">
+  <a href="{{ product.url }}" aria-label="{{ product.title }}" class="product-card-img-link">
+    <div class="product-img">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 600
+          | image_tag:
+            loading: 'lazy',
+            alt: product.featured_image.alt | default: product.title,
+            itemprop: 'image'
+        }}
+        {% if product.images[1] %}
+          {{ product.images[1] | image_url: width: 600
+            | image_tag:
+              loading: 'lazy',
+              alt: product.title,
+              class: 'product-img-hover'
+          }}
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+
+      {% if product.available == false %}
+        <span class="product-badge">Sold Out</span>
+      {% elsif product.tags contains 'new' %}
+        <span class="product-badge red">New</span>
+      {% elsif product.tags contains 'low-stock' %}
+        <span class="product-badge red">Low Stock</span>
+      {% endif %}
+
+      <div class="quick-add-overlay" aria-label="Quick add options">
+        <div class="size-selector">
+          <div class="size-row" role="group" aria-label="Select size">
+            {% for variant in product.variants %}
+              <button
+                class="size-btn{% unless variant.available %} soldout{% endunless %}"
+                data-variant-id="{{ variant.id }}"
+                {% unless variant.available %}disabled aria-disabled="true"{% endunless %}
+                aria-label="{{ variant.title }}{% unless variant.available %} — Sold out{% endunless %}"
+              >{{ variant.title }}</button>
+            {% endfor %}
+          </div>
+          <button class="add-btn" type="button">Quick Add</button>
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <div class="product-info">
+    <a href="{{ product.url }}">
+      <p class="product-name" itemprop="name">{{ product.title | upcase }}</p>
+    </a>
+    <div class="product-meta">
+      <span class="product-price" itemprop="price" content="{{ product.price | divided_by: 100.0 }}">
+        {% if product.compare_at_price > product.price %}
+          <s style="color:var(--muted);margin-right:6px;font-weight:400;">{{ product.compare_at_price | money }}</s>
+        {% endif %}
+        {{ product.price | money }}
+      </span>
+      {% if product.options contains 'Color' %}
+        {%- assign color_option_index = product.options | index: 'Color' -%}
+        <div class="product-colors" aria-label="Available colors">
+          {%- assign colors_seen = '' -%}
+          {% for variant in product.variants %}
+            {%- assign color_val = variant.options[color_option_index] -%}
+            {% unless colors_seen contains color_val %}
+              <span class="color-dot" title="{{ color_val }}" style="background:{{ color_val | downcase | replace: ' ', '' }};"></span>
+              {%- assign colors_seen = colors_seen | append: color_val | append: '|' -%}
+            {% endunless %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>

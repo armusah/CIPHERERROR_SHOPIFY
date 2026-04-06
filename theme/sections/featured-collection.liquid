@@ -1,0 +1,64 @@
+<style>
+  .featured-collection { padding: 0 40px 64px; }
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .filter-bar { display: flex; gap: 0; padding: 16px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-tab { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 20px; background: none; border: none; color: var(--muted); transition: color 0.2s; white-space: nowrap; position: relative; cursor: pointer; }
+  .filter-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; background: var(--black); transform: scaleX(0); transition: transform 0.2s; }
+  .filter-tab.active { color: var(--black); }
+  .filter-tab.active::after { transform: scaleX(1); }
+  .filter-tab:hover { color: var(--black); }
+  @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) {
+    .featured-collection { padding: 0 16px 48px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px 8px; }
+  }
+</style>
+
+<section class="featured-collection" aria-label="{{ section.settings.title }}">
+  <div class="section-header" style="padding-left:0;padding-right:0;">
+    <span class="section-label">{{ section.settings.title }}</span>
+    <div class="section-rule"></div>
+  </div>
+
+  {% if section.settings.show_filters %}
+    <div class="filter-bar" role="tablist" aria-label="Filter products">
+      <button class="filter-tab active" role="tab" aria-selected="true">All</button>
+      {% for tag in section.settings.collection.all_tags limit: 5 %}
+        <button class="filter-tab" role="tab" aria-selected="false" data-tag="{{ tag }}">{{ tag }}</button>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="product-grid" id="product-grid">
+    {% assign col = section.settings.collection %}
+    {% if col != blank %}
+      {% for product in col.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% for i in (1..8) %}
+        <article class="product-card fade-up">
+          <div class="product-img">{{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          <div class="product-info">
+            <p class="product-name">Sample Product {{ i }}</p>
+            <div class="product-meta"><span class="product-price">$000.00</span></div>
+          </div>
+        </article>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section title", "default": "All Products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 4, "max": 24, "step": 4, "default": 8, "label": "Products to show" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filter tabs", "default": true }
+  ],
+  "presets": [{ "name": "Featured Collection" }]
+}
+{% endschema %}

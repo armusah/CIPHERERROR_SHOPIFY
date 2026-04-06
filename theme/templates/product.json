@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "ticker": {
+      "type": "ticker-strip",
+      "settings": {
+        "text": "FREE WORLDWIDE SHIPPING — SS26 COLLECTION — FREE RETURNS WITHIN 30 DAYS — SECURE CHECKOUT —"
+      }
+    },
+    "complete-the-look": {
+      "type": "new-arrivals",
+      "settings": {
+        "title": "Complete the Look",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["main", "ticker", "complete-the-look"]
+}

@@ -1,0 +1,41 @@
+<style>
+  /* header styles already in base.css — add any overrides here */
+</style>
+
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <a href="{{ routes.root_url }}" class="nav-logo" aria-label="{{ shop.name }} Home">
+      {{ shop.name | upcase }}
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}" class="nav-link{% if link.active %} active{% endif %}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="nav-actions">
+      <a href="{{ routes.search_url }}" class="nav-icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+      </a>
+      <button class="nav-icon-btn" aria-label="Shopping bag, {{ cart.item_count }} items" data-cart-open>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        {% if cart.item_count > 0 %}
+          <span class="bag-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </button>
+      <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Navigation menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

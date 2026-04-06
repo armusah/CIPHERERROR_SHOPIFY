@@ -1,0 +1,400 @@
+<style>
+  .pdp-breadcrumb {
+    padding: 14px 40px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--muted);
+    margin-top: 56px;
+  }
+  .pdp-breadcrumb a { color: var(--muted); transition: color 0.2s; }
+  .pdp-breadcrumb a:hover { color: var(--black); }
+  .pdp-breadcrumb span { color: var(--black); }
+  .pdp-breadcrumb-sep { opacity: 0.4; }
+
+  .pdp-main { display: grid; grid-template-columns: 58fr 42fr; gap: 0; }
+
+  /* Gallery */
+  .pdp-gallery { display: flex; flex-direction: column; gap: 4px; padding: 4px; }
+  .pdp-gallery-item { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--bg-light); }
+  .pdp-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+  .pdp-gallery-label {
+    position: absolute; bottom: 12px; left: 14px;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.1em; color: rgba(255,255,255,0.5); text-transform: uppercase;
+  }
+
+  /* Sticky panel */
+  .pdp-info {
+    position: sticky; top: 56px; height: fit-content;
+    max-height: calc(100vh - 56px); overflow-y: auto;
+    padding: 40px 48px 40px 40px;
+    border-left: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .pdp-info::-webkit-scrollbar { width: 0; }
+
+  .pdp-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+  .pdp-title { font-family: var(--font-display); font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.05; margin-bottom: 14px; }
+
+  .pdp-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 20px; }
+  .pdp-price { font-family: var(--font-mono); font-size: 18px; font-weight: 700; }
+  .pdp-price-compare { font-family: var(--font-mono); font-size: 14px; color: var(--muted); text-decoration: line-through; }
+  .pdp-currency { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+  .pdp-divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* Color */
+  .pdp-option-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .pdp-option-label em { font-style: normal; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .pdp-colors { display: flex; gap: 8px; margin-bottom: 20px; }
+  .pdp-color-swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid transparent; outline: 2px solid transparent;
+    outline-offset: 2px; transition: outline-color 0.2s; cursor: crosshair;
+  }
+  .pdp-color-swatch.active { outline-color: var(--black); }
+
+  /* Size */
+  .pdp-size-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pdp-size-guide-link { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; color: var(--muted); transition: color 0.2s; cursor: crosshair; background: none; border: none; }
+  .pdp-size-guide-link:hover { color: var(--red); }
+  .pdp-sizes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 16px; }
+  .pdp-size-btn { height: 40px; border: 1px solid #D0D0D0; font-family: var(--font-mono); font-size: 12px; font-weight: 500; background: transparent; color: var(--black); transition: border-color 0.2s, background 0.2s, color 0.2s; position: relative; cursor: crosshair; }
+  .pdp-size-btn:hover:not(.soldout) { border-color: var(--black); }
+  .pdp-size-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+  .pdp-size-btn.soldout { color: #C0C0C0; cursor: not-allowed; }
+  .pdp-size-btn.soldout::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent calc(50% - 0.5px), #D0D0D0 calc(50% - 0.5px), #D0D0D0 calc(50% + 0.5px), transparent calc(50% + 0.5px)); pointer-events: none; }
+
+  /* Stock */
+  .pdp-stock { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 20px; display: flex; align-items: center; gap: 6px; }
+  .pdp-stock-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: stock-pulse 1.5s ease-in-out infinite; flex-shrink: 0; }
+  @keyframes stock-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
+
+  /* ATC */
+  .pdp-atc {
+    width: 100%; height: 54px; background: var(--black); color: #fff;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; border: none;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.25s; margin-bottom: 12px; cursor: crosshair;
+  }
+  .pdp-atc:hover:not(:disabled) { background: #1a1a1a; }
+  .pdp-atc:disabled { background: #888; cursor: not-allowed; }
+  .pdp-atc.adding { background: #333; }
+  .pdp-atc.added { background: #1a6a1a; }
+  .pdp-atc-arrow { transition: transform 0.2s; display: inline-block; }
+  .pdp-atc:hover:not(:disabled) .pdp-atc-arrow { transform: translateX(4px); }
+
+  /* Shop Pay */
+  .pdp-divider-or { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: center; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .pdp-shop-pay { width: 100%; height: 54px; background: #5A31F4; color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 600; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; margin-bottom: 24px; border: none; cursor: crosshair; }
+  .pdp-shop-pay:hover { background: #4a28d4; }
+
+  /* Accordion */
+  .pdp-accordion { border-top: 1px solid var(--border); }
+  .accordion-item { border-bottom: 1px solid var(--border); }
+  .accordion-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; cursor: crosshair; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; width: 100%; text-align: left; background: none; border: none; color: var(--black); }
+  .accordion-icon { font-size: 18px; line-height: 1; color: var(--muted); transition: transform 0.3s; }
+  .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .accordion-body-inner { padding: 0 0 20px; font-family: var(--font-display); font-size: 14px; line-height: 1.65; color: #444; }
+
+  /* Trust */
+  .pdp-trust { display: flex; justify-content: center; gap: 16px; padding: 20px 0 4px; border-top: 1px solid var(--border); margin-top: 4px; flex-wrap: wrap; }
+  .pdp-trust-item { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  /* Sizing Modal */
+  .sizing-modal { position: fixed; inset: 0; z-index: 700; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .sizing-modal.open { display: flex; }
+  .sizing-modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); }
+  .sizing-modal-panel { position: relative; z-index: 1; background: #fff; width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; display: flex; flex-direction: column; }
+  .sizing-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+  .sizing-modal-title { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sizing-modal-close { font-size: 20px; cursor: crosshair; background: none; border: none; line-height: 1; }
+  .sizing-modal-tabs { display: flex; padding: 0 24px; border-bottom: 1px solid var(--border); }
+  .sizing-tab { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 0; margin-right: 24px; color: var(--muted); cursor: crosshair; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; background: none; border-top: none; border-left: none; border-right: none; }
+  .sizing-tab.active { color: var(--black); border-bottom-color: var(--black); }
+  .sizing-modal-body { padding: 24px; }
+  .sizing-tab-content { display: none; }
+  .sizing-tab-content.active { display: block; }
+  .sizing-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; }
+  .sizing-table th { background: var(--black); color: #fff; padding: 10px 14px; text-align: left; font-weight: 700; letter-spacing: 0.1em; font-size: 10px; text-transform: uppercase; }
+  .sizing-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .sizing-table tr:nth-child(even) td { background: var(--bg-light); }
+  .sizing-table-note { font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-top: 16px; }
+
+  @media (max-width: 768px) {
+    .pdp-breadcrumb { padding: 12px 16px; margin-top: 46px; }
+    .pdp-main { grid-template-columns: 1fr; }
+    .pdp-gallery { gap: 2px; padding: 2px; }
+    .pdp-info { position: static; max-height: none; padding: 24px 16px 40px; border-left: none; border-top: 1px solid var(--border); }
+    .pdp-title { font-size: 22px; }
+    .pdp-sizes { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign available_variants = product.variants | where: 'available', true -%}
+
+<nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a>
+  <span class="pdp-breadcrumb-sep">/</span>
+  <a href="{{ routes.all_products_collection_url }}">Shop All</a>
+  {% if collection %}
+    <span class="pdp-breadcrumb-sep">/</span>
+    <a href="{{ collection.url }}">{{ collection.title }}</a>
+  {% endif %}
+  <span class="pdp-breadcrumb-sep">/</span>
+  <span>{{ product.title | upcase }}</span>
+</nav>
+
+<div class="pdp-main" data-product-id="{{ product.id }}">
+
+  <!-- Image Gallery -->
+  <div class="pdp-gallery" id="pdp-gallery">
+    {%- assign labels = 'FRONT,BACK,DETAIL,LIFESTYLE,ALT,ALT' | split: ',' -%}
+    {% for image in product.images %}
+      <div class="pdp-gallery-item">
+        {{ image | image_url: width: 900
+          | image_tag:
+            loading: forloop.first | if: 'eager', 'lazy',
+            fetchpriority: forloop.first | if: 'high', 'auto',
+            alt: image.alt | default: product.title
+        }}
+        <span class="pdp-gallery-label" aria-hidden="true">
+          0{{ forloop.index }} / {{ labels[forloop.index0] | default: 'VIEW' }}
+        </span>
+      </div>
+    {% else %}
+      <div class="pdp-gallery-item" style="background:linear-gradient(160deg,#2a2a2a,#111);">
+        <span class="pdp-gallery-label" aria-hidden="true">01 / FRONT</span>
+      </div>
+      <div class="pdp-gallery-item" style="background:linear-gradient(160deg,#333,#1a1a1a);">
+        <span class="pdp-gallery-label" aria-hidden="true">02 / BACK</span>
+      </div>
+      <div class="pdp-gallery-item" style="background:linear-gradient(to bottom,#222,#3a3a3a);">
+        <span class="pdp-gallery-label" aria-hidden="true">03 / DETAIL</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Sticky Info Panel -->
+  <div class="pdp-info" id="pdp-info">
+
+    <p class="pdp-kicker">
+      {{ product.vendor | upcase | default: 'CIPHERERROR' }}
+      {% if product.type != blank %} // {{ product.type | upcase }}{% endif %}
+      {% if product.metafields.custom.sku != blank %} // {{ product.metafields.custom.sku }}{% endif %}
+    </p>
+
+    <h1 class="pdp-title">{{ product.title | upcase }}</h1>
+
+    <div class="pdp-price-row">
+      {% if current_variant.compare_at_price > current_variant.price %}
+        <span class="pdp-price-compare">{{ current_variant.compare_at_price | money }}</span>
+      {% endif %}
+      <span class="pdp-price" id="pdp-price">{{ current_variant.price | money }}</span>
+      <span class="pdp-currency">{{ cart.currency.iso_code }}</span>
+    </div>
+
+    <div class="pdp-divider"></div>
+
+    <!-- Color Selector -->
+    {% if product.options contains 'Color' %}
+      {%- assign color_idx = product.options | index: 'Color' -%}
+      <p class="pdp-option-label">Color <em id="selected-color-label">{{ current_variant.options[color_idx] }}</em></p>
+      <div class="pdp-colors" role="group" aria-label="Select color" id="pdp-colors">
+        {%- assign seen_colors = '' -%}
+        {% for variant in product.variants %}
+          {%- assign col = variant.options[color_idx] -%}
+          {% unless seen_colors contains col %}
+            <button
+              class="pdp-color-swatch{% if col == current_variant.options[color_idx] %} active{% endif %}"
+              data-color="{{ col }}"
+              title="{{ col }}"
+              style="background:{{ col | downcase | replace: ' ', '' }};"
+              aria-label="{{ col }}"
+              type="button"
+            ></button>
+            {%- assign seen_colors = seen_colors | append: col | append: ',' -%}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- Size Selector -->
+    <div class="pdp-size-header">
+      <p class="pdp-option-label" style="margin-bottom:0;">Size</p>
+      <button class="pdp-size-guide-link" id="size-guide-btn" type="button" aria-haspopup="dialog">Size Guide</button>
+    </div>
+
+    <div class="pdp-sizes" role="group" aria-label="Select size" id="pdp-sizes">
+      {% for variant in product.variants %}
+        <button
+          class="pdp-size-btn{% unless variant.available %} soldout{% endunless %}"
+          data-variant-id="{{ variant.id }}"
+          data-price="{{ variant.price }}"
+          data-compare-price="{{ variant.compare_at_price }}"
+          {% unless variant.available %}disabled aria-disabled="true"{% endunless %}
+          type="button"
+          aria-label="{{ variant.title }}{% unless variant.available %}, sold out{% endunless %}"
+        >{{ variant.title }}</button>
+      {% endfor %}
+    </div>
+
+    <!-- Stock Status -->
+    {% if product.available %}
+      <div class="pdp-stock">
+        <div class="pdp-stock-dot"></div>
+        {%- assign avail_count = available_variants | size -%}
+        {% if avail_count <= 3 %}LOW STOCK — ONLY {{ avail_count }} SIZE{% if avail_count != 1 %}S{% endif %} LEFT
+        {% else %}IN STOCK{% endif %}
+      </div>
+    {% else %}
+      <div class="pdp-stock" style="color:var(--muted);">
+        <div class="pdp-stock-dot" style="background:var(--muted);animation:none;"></div>
+        SOLD OUT
+      </div>
+    {% endif %}
+
+    <!-- Add to Cart -->
+    <button
+      id="pdp-atc-btn"
+      class="pdp-atc"
+      type="button"
+      data-product-handle="{{ product.handle }}"
+      {% unless product.available %}disabled{% endunless %}
+    >
+      <span id="pdp-atc-text">
+        {% if product.available %}ADD TO CART — SELECT SIZE{% else %}SOLD OUT{% endif %}
+      </span>
+      {% if product.available %}<span class="pdp-atc-arrow" aria-hidden="true">→</span>{% endif %}
+    </button>
+
+    {% if product.available %}
+      <p class="pdp-divider-or">— or —</p>
+      <button class="pdp-shop-pay" type="button" aria-label="Buy with Shop Pay">
+        <span aria-hidden="true">⚡</span> Buy with Shop Pay
+      </button>
+    {% endif %}
+
+    <!-- Accordion -->
+    <div class="pdp-accordion" id="pdp-accordion">
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          Product Details
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-body" role="region">
+          <div class="accordion-body-inner">
+            {{ product.description | default: 'Oversized silhouette with dropped shoulders. Features six cargo pockets with magnetic closures, adjustable hem drawcord, and internal zip pocket. Finished with ciphererror tonal embroidery at chest.' }}
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          Sizing & Fit
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-body" role="region">
+          <div class="accordion-body-inner">
+            {{ product.metafields.custom.sizing_fit | default: "Model is 6'1\" wearing size M. Runs true to size with an intentionally oversized fit." }}
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          Materials
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-body" role="region">
+          <div class="accordion-body-inner">
+            {{ product.metafields.custom.materials | default: 'Shell: 100% Cotton Canvas (320gsm). Lining: 100% Recycled Polyester. Hardware: Matte Black YKK Zippers. Care: Cold wash, hang dry.' }}
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          Shipping & Returns
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-body" role="region">
+          <div class="accordion-body-inner">
+            Free standard shipping on orders over $150. Express (2–3 days): $18. Free returns within 30 days — items must be unworn with tags attached.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div class="pdp-trust" aria-label="Trust indicators">
+      <span class="pdp-trust-item">🔒 Secure Checkout</span>
+      <span class="pdp-trust-item">♻ Sustainable</span>
+      <span class="pdp-trust-item">🚚 Free Returns</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- Sizing Guide Modal -->
+<div class="sizing-modal" id="sizing-modal" role="dialog" aria-modal="true" aria-label="Sizing guide">
+  <div class="sizing-modal-overlay" id="sizing-overlay"></div>
+  <div class="sizing-modal-panel">
+    <div class="sizing-modal-header">
+      <span class="sizing-modal-title">Sizing Guide — {{ product.title | upcase }}</span>
+      <button class="sizing-modal-close" id="sizing-close-btn" aria-label="Close sizing guide">✕</button>
+    </div>
+    <div class="sizing-modal-tabs" role="tablist">
+      <button class="sizing-tab active" role="tab" aria-selected="true" data-tab="measurements">Measurements</button>
+      <button class="sizing-tab" role="tab" aria-selected="false" data-tab="how-to">How to Measure</button>
+    </div>
+    <div class="sizing-modal-body">
+      <div class="sizing-tab-content active" id="tab-measurements" role="tabpanel">
+        <table class="sizing-table">
+          <thead>
+            <tr>
+              <th>Size</th><th>Chest</th><th>Shoulder</th><th>Length</th><th>Sleeve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>XS</td><td>96cm</td><td>46cm</td><td>68cm</td><td>62cm</td></tr>
+            <tr><td>S</td><td>102cm</td><td>48cm</td><td>70cm</td><td>63cm</td></tr>
+            <tr><td>M</td><td>108cm</td><td>50cm</td><td>72cm</td><td>64cm</td></tr>
+            <tr><td>L</td><td>114cm</td><td>52cm</td><td>74cm</td><td>65cm</td></tr>
+            <tr><td>XL</td><td>120cm</td><td>54cm</td><td>76cm</td><td>66cm</td></tr>
+            <tr><td>XXL</td><td>126cm</td><td>56cm</td><td>78cm</td><td>67cm</td></tr>
+          </tbody>
+        </table>
+        <p class="sizing-table-note">All measurements in centimeters, taken flat.</p>
+      </div>
+      <div class="sizing-tab-content" id="tab-how-to" role="tabpanel">
+        <div style="font-family:var(--font-display);font-size:14px;line-height:1.7;color:#444;display:flex;flex-direction:column;gap:14px;">
+          <p><strong>Chest:</strong> Measure around the fullest part of your chest, keeping the tape horizontal.</p>
+          <p><strong>Shoulder:</strong> Measure from tip of one shoulder to the other, across the back.</p>
+          <p><strong>Length:</strong> Measure from the highest point of the shoulder down to the hem.</p>
+          <p><strong>Sleeve:</strong> Measure from the shoulder seam to the end of the cuff.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'product-form.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "related_collection",
+      "label": "Related products collection"
+    }
+  ]
+}
+{% endschema %}

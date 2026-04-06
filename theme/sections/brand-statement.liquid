@@ -1,0 +1,27 @@
+<style>
+  .brand-statement { background: var(--dark); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
+  .brand-statement::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px); pointer-events: none; }
+  .brand-statement-inner { position: relative; z-index: 1; }
+  .brand-statement-headline { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 6vw, 72px); text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; color: #fff; margin-bottom: 20px; white-space: pre-line; }
+  .brand-statement-headline span { -webkit-text-stroke: 1px #fff; color: transparent; }
+  .brand-statement-sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+  @media (max-width: 768px) { .brand-statement { padding: 72px 20px; } }
+</style>
+
+<section class="brand-statement fade-up" aria-label="{{ section.settings.headline }}">
+  <div class="brand-statement-inner">
+    <h2 class="brand-statement-headline">{{ section.settings.headline }}</h2>
+    <p class="brand-statement-sub">{{ section.settings.subtext }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Statement",
+  "settings": [
+    { "type": "textarea", "id": "headline", "label": "Headline", "default": "NOT A GLITCH. A CHOICE." },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "ciphererror.com // SS26" }
+  ],
+  "presets": [{ "name": "Brand Statement" }]
+}
+{% endschema %}

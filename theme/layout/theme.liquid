@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>
+    {% if page_title == shop.name %}
+      {{ shop.name }} — {{ shop.description | default: 'Streetwear' }}
+    {% else %}
+      {{ page_title }} — {{ shop.name }}
+    {% endif %}
+  </title>
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if settings.favicon %}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
+  {% endif %}
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  {{ content_for_header }}
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  <script src="{{ 'global.js' | asset_url }}" defer></script>
+</head>
+<body>
+
+  {% section 'announcement-bar' %}
+
+  {% section 'header' %}
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-logo">CIPHERERROR</span>
+      <button class="mobile-menu-close" id="menu-close-btn" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobile-menu-links">
+      <a href="{{ routes.root_url }}">Shop All</a>
+      <a href="{{ routes.collections_url }}">Collection</a>
+      <a href="/pages/stocklist">Stocklist</a>
+      <a href="/pages/about">About</a>
+      <a href="/pages/track-your-order">Track Your Order</a>
+    </nav>
+  </div>
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer-panel">
+      <div class="cart-drawer-header">
+        <span class="cart-drawer-title">YOUR BAG ({{ cart.item_count }})</span>
+        <button class="cart-drawer-close" id="cart-close-btn" aria-label="Close cart">✕</button>
+      </div>
+      <div class="cart-drawer-body" id="cart-body">
+        {% if cart.item_count == 0 %}
+          <div class="cart-empty">
+            <p>Your bag is empty.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="cart-empty-link">SHOP ALL →</a>
+          </div>
+        {% else %}
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <div class="cart-item-img">
+                {{ item.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: item.title }}
+              </div>
+              <div class="cart-item-info">
+                <p class="cart-item-name">{{ item.product.title | upcase }}</p>
+                <p class="cart-item-variant">{{ item.variant.title }}</p>
+                <p class="cart-item-price">{{ item.final_price | money }}</p>
+                <div class="cart-item-qty">
+                  <button class="qty-btn" data-action="decrease" data-key="{{ item.key }}" aria-label="Decrease quantity">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button class="qty-btn" data-action="increase" data-key="{{ item.key }}" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+      <div class="cart-drawer-footer">
+        <div class="cart-subtotal">
+          <span>SUBTOTAL</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <a href="{{ routes.cart_url }}" class="btn-checkout">CHECKOUT →</a>
+        <p class="cart-note">Shipping &amp; taxes calculated at checkout</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner">
+      <a href="{{ routes.root_url }}" class="mobile-nav-item active" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="{{ routes.all_products_collection_url }}" class="mobile-nav-item" aria-label="Shop">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Shop</span>
+      </a>
+      <a href="{{ routes.search_url }}" class="mobile-nav-item" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        <span>Search</span>
+      </a>
+      <a href="{{ routes.account_url }}" class="mobile-nav-item" aria-label="Account">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Account</span>
+      </a>
+      <button class="mobile-nav-item" id="mobile-cart-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span>Bag</span>
+      </button>
+    </div>
+  </nav>
+
+</body>
+</html>

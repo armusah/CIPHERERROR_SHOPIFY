@@ -1,0 +1,81 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Ciphererror",
+    "theme_version": "1.0.0",
+    "theme_author": "ciphererror",
+    "theme_documentation_url": "https://ciphererror.com",
+    "theme_support_url": "https://ciphererror.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color",
+        "default": "#000000",
+        "info": "Used for text and primary UI elements."
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Color",
+        "default": "#E8000D",
+        "info": "Used for badges, highlights, and call-to-action elements."
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background Color",
+        "default": "#FFFFFF",
+        "info": "Main page background color."
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "Heading Font",
+        "options": [
+          { "value": "Inter", "label": "Inter" },
+          { "value": "sans-serif", "label": "System Sans-Serif" }
+        ],
+        "default": "Inter",
+        "info": "Used for headings and display text."
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "Body / Mono Font",
+        "options": [
+          { "value": "IBM Plex Mono", "label": "IBM Plex Mono" },
+          { "value": "monospace", "label": "System Monospace" }
+        ],
+        "default": "IBM Plex Mono",
+        "info": "Used for labels, prices, and monospaced UI text."
+      }
+    ]
+  },
+  {
+    "name": "Announcement Bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement Text",
+        "default": "FREE WORLDWIDE SHIPPING ON ORDERS OVER $150 — NEW DROP: SS26 COLLECTION NOW LIVE",
+        "info": "Text displayed in the scrolling announcement bar."
+      },
+      {
+        "type": "checkbox",
+        "id": "announcement_enabled",
+        "label": "Show Announcement Bar",
+        "default": true
+      }
+    ]
+  }
+]

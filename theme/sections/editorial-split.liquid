@@ -1,0 +1,51 @@
+<style>
+  .editorial-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .editorial-img { position: relative; overflow: hidden; background: var(--dark); min-height: 400px; }
+  .editorial-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .editorial-img-placeholder { width: 100%; height: 100%; min-height: 400px; background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%); }
+  .editorial-number { position: absolute; bottom: -20px; right: -10px; font-family: var(--font-display); font-weight: 800; font-size: 180px; line-height: 1; color: rgba(255,255,255,0.04); pointer-events: none; user-select: none; }
+  .editorial-text { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; background: var(--bg, #fff); }
+  .editorial-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 20px; }
+  .editorial-heading { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 4vw, 56px); text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; margin-bottom: 24px; color: var(--black); }
+  .editorial-body { font-family: var(--font-display); font-size: 15px; line-height: 1.65; color: #444; margin-bottom: 36px; max-width: 380px; }
+  .editorial-link { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); border-bottom: 1px solid var(--black); padding-bottom: 2px; display: inline-block; transition: color 0.2s, border-color 0.2s; text-decoration: none; }
+  .editorial-link:hover { color: var(--red); border-color: var(--red); }
+  @media (max-width: 768px) {
+    .editorial-split { grid-template-columns: 1fr; }
+    .editorial-img { min-height: 320px; }
+    .editorial-text { padding: 40px 20px; }
+  }
+</style>
+
+<section class="editorial-split fade-up" aria-label="{{ section.settings.heading }}">
+  <div class="editorial-img">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: section.settings.heading }}
+    {% else %}
+      <div class="editorial-img-placeholder"></div>
+    {% endif %}
+    <div class="editorial-number" aria-hidden="true">{{ section.settings.number }}</div>
+  </div>
+  <div class="editorial-text">
+    <p class="editorial-kicker">{{ section.settings.kicker }}</p>
+    <h2 class="editorial-heading">{{ section.settings.heading }}</h2>
+    <p class="editorial-body">{{ section.settings.body }}</p>
+    <a href="{{ section.settings.link_url }}" class="editorial-link">{{ section.settings.link_text }} &rarr;</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Split",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The System // 006" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Dressed in Static." },
+    { "type": "textarea", "id": "body", "label": "Body text", "default": "Engineered for those who exist between the signal and the noise. Every piece is a deliberate disruption." },
+    { "type": "text", "id": "link_text", "label": "Link text", "default": "Explore Collection" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+    { "type": "text", "id": "number", "label": "Background number", "default": "006" }
+  ],
+  "presets": [{ "name": "Editorial Split" }]
+}
+{% endschema %}

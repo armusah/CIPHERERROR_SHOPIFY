@@ -1,0 +1,51 @@
+<style>
+  .new-arrivals { padding-bottom: 48px; }
+  .arrivals-scroll { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 0 40px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .arrivals-scroll .product-card { scroll-snap-align: start; }
+  @media (max-width: 1024px) { .arrivals-scroll { grid-template-columns: repeat(4, 280px); } }
+  @media (max-width: 768px) { .arrivals-scroll { grid-template-columns: repeat(4, 220px); padding: 0 16px; } }
+</style>
+
+<section class="new-arrivals" aria-label="New Arrivals">
+  <div class="section-header">
+    <span class="section-label">{{ section.settings.title }}</span>
+    <div class="section-rule"></div>
+    {% if section.settings.collection != blank %}
+      <span class="section-count">{{ section.settings.collection.products_count }} PIECES</span>
+    {% endif %}
+  </div>
+
+  <div class="arrivals-scroll">
+    {% assign collection = section.settings.collection %}
+    {% if collection != blank %}
+      {% for product in collection.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% for i in (1..4) %}
+        <article class="product-card fade-up">
+          <div class="product-img">
+            {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+            <span class="product-badge{% if i == 1 %} red{% endif %}">{% if i == 1 %}New{% elsif i == 4 %}Drop{% endif %}</span>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Sample Product {{ i }}</p>
+            <div class="product-meta"><span class="product-price">$000.00</span></div>
+          </div>
+        </article>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "New Arrivals",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section title", "default": "New Arrivals" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 8, "step": 1, "default": 4, "label": "Products to show" }
+  ],
+  "presets": [{ "name": "New Arrivals" }]
+}
+{% endschema %}

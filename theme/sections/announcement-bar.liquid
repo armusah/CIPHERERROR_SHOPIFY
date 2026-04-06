@@ -1,0 +1,22 @@
+<style>
+  .announce-bar { background: var(--black); overflow: hidden; height: 36px; display: flex; align-items: center; }
+  .announce-track { display: flex; align-items: center; white-space: nowrap; animation: marquee 28s linear infinite; }
+  .announce-track span { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; padding-right: 0; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+</style>
+
+<div class="announce-bar" role="marquee" aria-label="Announcements">
+  <div class="announce-track">
+    <span>{{ section.settings.announcement_text }} &nbsp;—&nbsp; {{ section.settings.announcement_text }} &nbsp;—&nbsp;</span>
+    <span>{{ section.settings.announcement_text }} &nbsp;—&nbsp; {{ section.settings.announcement_text }} &nbsp;—&nbsp;</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "text", "id": "announcement_text", "label": "Announcement text", "default": "FREE WORLDWIDE SHIPPING ON ORDERS OVER $150 — NEW DROP: SS26 COLLECTION NOW LIVE" }
+  ]
+}
+{% endschema %}

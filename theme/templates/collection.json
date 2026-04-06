@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "ticker": {
+      "type": "ticker-strip",
+      "settings": {
+        "text": "SHOP ALL — NEW ARRIVALS — LIMITED EDITION — FREE RETURNS — WORLDWIDE SHIPPING —"
+      }
+    },
+    "main": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Collection",
+        "products_to_show": 24,
+        "show_filters": true
+      }
+    }
+  },
+  "order": ["ticker", "main"]
+}

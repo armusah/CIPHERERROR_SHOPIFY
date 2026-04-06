@@ -1,0 +1,21 @@
+<div class="ticker-strip" aria-hidden="true">
+  <div class="ticker-track">
+    <span>{{ section.settings.text }}</span>
+    <span>{{ section.settings.text }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ticker Strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Ticker text",
+      "default": "NEW ARRIVALS — SHOP NOW — LIMITED EDITION — FREE RETURNS — WORLDWIDE SHIPPING — SS26 DROP —"
+    }
+  ],
+  "presets": [{ "name": "Ticker Strip" }]
+}
+{% endschema %}
