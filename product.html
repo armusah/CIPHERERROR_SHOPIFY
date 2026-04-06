@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIPHER CARGO JACKET — SS26 // 006 — CIPHERERROR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FFFFFF;
+      --bg-light: #F5F5F5;
+      --black: #000000;
+      --dark: #0A0A0A;
+      --red: #E8000D;
+      --blue: #00C2FF;
+      --muted: #888888;
+      --border: #E0E0E0;
+      --font-display: 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-display);
+      background: var(--bg);
+      color: var(--black);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: crosshair; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ─── CUSTOM CURSOR ────────────────────────────────────────── */
+    @media (hover: hover) {
+      body { cursor: crosshair; }
+      a, button, [role="button"], .product-card, .filter-tab, .swatch, .pdp-size-btn { cursor: crosshair; }
+    }
+
+    /* ─── ANNOUNCEMENT BAR ─────────────────────────────────────── */
+    .announce-bar {
+      background: var(--red);
+      color: #fff;
+      height: 34px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 200;
+    }
+
+    .announce-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+
+    .announce-track span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-right: 60px;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── HEADER / NAV ─────────────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 34px;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: transparent;
+      transition: background 0.3s ease, border-bottom 0.3s ease, top 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+      top: 0;
+    }
+
+    /* PDP: header always white since no dark hero */
+    .site-header.pdp-mode {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+      top: 0;
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 24px;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+
+    .site-header.scrolled .nav-logo,
+    .site-header.pdp-mode .nav-logo { color: var(--black); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 6px 14px;
+      transition: color 0.25s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .site-header.scrolled .nav-link,
+    .site-header.pdp-mode .nav-link { color: var(--black); }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s cubic-bezier(0.76, 0, 0.24, 1);
+      z-index: -1;
+    }
+
+    .nav-link:hover::before { transform: scaleX(1); }
+    .nav-link:hover { color: #fff !important; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: flex-end;
+    }
+
+    .nav-icon-btn {
+      background: none;
+      border: none;
+      cursor: crosshair;
+      color: #fff;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 4px;
+    }
+
+    .site-header.scrolled .nav-icon-btn,
+    .site-header.pdp-mode .nav-icon-btn { color: var(--black); }
+
+    .nav-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    .bag-count {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: crosshair;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: #fff;
+      transition: background 0.3s;
+    }
+    .site-header.scrolled .hamburger span,
+    .site-header.pdp-mode .hamburger span { background: var(--black); }
+
+    /* ─── MOBILE MENU ──────────────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 500;
+      flex-direction: column;
+      padding: 24px;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .mobile-menu.open { transform: translateX(0); }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .mobile-menu-logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .mobile-menu-close {
+      background: none;
+      border: none;
+      cursor: crosshair;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mobile-menu-links a {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 28px;
+      text-transform: uppercase;
+      color: var(--black);
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-menu-links a::after {
+      content: '→';
+      font-size: 16px;
+      opacity: 0.3;
+    }
+
+    /* ─── MOBILE BOTTOM NAV ────────────────────────────────────── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      z-index: 300;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 52px;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: crosshair;
+      padding: 4px 12px;
+    }
+
+    .mobile-nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .mobile-nav-item.active,
+    .mobile-nav-item:hover { color: var(--black); }
+
+    /* ─── PAGE OFFSET ──────────────────────────────────────────── */
+    /* announcement bar (34px) is always visible on page load */
+    .page-wrap {
+      padding-top: calc(34px + 56px); /* announce + nav */
+    }
+
+    /* ─── BREADCRUMB ───────────────────────────────────────────── */
+    .breadcrumb {
+      padding: 16px 40px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb a,
+    .breadcrumb span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover { color: var(--black); }
+    .breadcrumb .bc-active { color: var(--black); }
+
+    .breadcrumb-sep {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--border);
+    }
+
+    /* ─── PDP GRID ─────────────────────────────────────────────── */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 58fr 42fr;
+      align-items: start;
+      min-height: 100vh;
+    }
+
+    /* ─── LEFT COLUMN — GALLERY ────────────────────────────────── */
+    .pdp-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .gallery-fill {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-item:hover .gallery-fill { transform: scale(1.02); }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Gallery gradient fills */
+    .gf-1 { background: linear-gradient(160deg, #2a2a2a 0%, #111 100%); }
+    .gf-2 { background: linear-gradient(160deg, #333 0%, #1a1a1a 100%); }
+    .gf-3 { background: linear-gradient(to bottom, #222 0%, #3a3a3a 100%); }
+    .gf-4 { background: linear-gradient(135deg, #b8b0a8 0%, #7a736e 100%); }
+
+    /* Detail texture overlays */
+    .gf-1::after, .gf-2::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.015) 60px,
+          rgba(255,255,255,0.015) 61px
+        );
+      pointer-events: none;
+    }
+
+    /* CE watermark on gallery items */
+    .gallery-item::before {
+      content: 'CE // SS26';
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.15);
+      z-index: 2;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    /* ─── RIGHT COLUMN — STICKY PANEL ──────────────────────────── */
+    .pdp-panel {
+      position: sticky;
+      top: 90px;
+      padding: 32px 48px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* A. Kicker */
+    .pdp-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* B. Title */
+    .pdp-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 28px;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--black);
+      margin-top: -4px;
+    }
+
+    /* C. Price */
+    .pdp-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .pdp-price {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    .pdp-price-currency {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* D. Divider */
+    .pdp-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* E. Color Selector */
+    .pdp-color-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .pdp-swatches {
+      display: flex;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: crosshair;
+      position: relative;
+      transition: transform 0.2s;
+      outline: none;
+    }
+
+    .swatch:hover { transform: scale(1.1); }
+
+    /* Selected ring via box-shadow offset trick */
+    .swatch.selected {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--black);
+    }
+
+    .swatch-obsidian { background: #1A1A1A; }
+    .swatch-stone { background: #8B8280; }
+
+    /* F. Size Selector */
+    .pdp-size-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pdp-size-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .pdp-size-guide-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: crosshair;
+      transition: color 0.2s;
+    }
+
+    .pdp-size-guide-link:hover { color: var(--red); }
+
+    .pdp-sizes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      transition: outline 0.2s;
+      border-radius: 0;
+    }
+
+    .pdp-sizes.error-flash {
+      outline: 1px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .pdp-size-btn {
+      height: 40px;
+      border: 1px solid #D0D0D0;
+      background: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--black);
+      cursor: crosshair;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pdp-size-btn:hover:not(.oos):not(.selected) {
+      border-color: var(--black);
+    }
+
+    .pdp-size-btn.selected {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+
+    /* Out of stock style */
+    .pdp-size-btn.oos {
+      color: var(--muted);
+      cursor: not-allowed;
+      border-color: #E8E8E8;
+    }
+
+    .pdp-size-btn.oos::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        to bottom right,
+        transparent calc(50% - 0.5px),
+        #D0D0D0 calc(50% - 0.5px),
+        #D0D0D0 calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
+      pointer-events: none;
+    }
+
+    /* G. Stock indicator */
+    .pdp-stock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .pdp-stock-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* H. Add to Cart button */
+    .pdp-atc {
+      width: 100%;
+      height: 54px;
+      background: var(--black);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 0;
+      cursor: crosshair;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pdp-atc:hover { background: #1a1a1a; }
+
+    .pdp-atc .atc-arrow {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+      font-size: 14px;
+    }
+
+    .pdp-atc:hover .atc-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .pdp-atc.added {
+      background: #1a6a1a;
+      pointer-events: none;
+    }
+
+    .pdp-atc.no-size {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    /* I. Express checkout */
+    .pdp-or {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .pdp-shoppay {
+      width: 100%;
+      height: 54px;
+      background: #5A31F4;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 4px;
+      cursor: crosshair;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .pdp-shoppay:hover { background: #4a28d4; }
+
+    /* J. Accordion */
+    .pdp-accordion {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .accordion-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: crosshair;
+      width: 100%;
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-align: left;
+      transition: color 0.2s;
+    }
+
+    .accordion-header:hover { color: var(--red); }
+
+    .accordion-icon {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--black);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .accordion-item.open .accordion-body {
+      max-height: 300px;
+    }
+
+    .accordion-content {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+      padding: 0 0 18px;
+    }
+
+    /* K. Trust badges */
+    .pdp-trust {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .trust-item {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── TICKER STRIP ─────────────────────────────────────────── */
+    .ticker-strip {
+      background: var(--black);
+      height: 40px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 24s linear infinite;
+    }
+
+    .ticker-track span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff;
+      padding-right: 80px;
+    }
+
+    .ticker-track span em {
+      font-style: normal;
+      color: var(--red);
+      margin: 0 6px;
+    }
+
+    /* ─── CROSS-SELL SECTION ───────────────────────────────────── */
+    .cross-sell {
+      padding: 64px 40px 80px;
+      background: var(--bg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cross-sell-subtitle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 32px;
+    }
+
+    .cross-sell-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* ─── PRODUCT CARD ─────────────────────────────────────────── */
+    .product-card {
+      cursor: crosshair;
+    }
+
+    .product-img {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .product-img-fill {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .product-card:hover .product-img-fill { transform: scale(1.03); }
+
+    .pg-cs-1 { background: linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 100%); }
+    .pg-cs-2 { background: linear-gradient(160deg, #111 0%, #0d0d0d 100%); }
+    .pg-cs-3 { background: linear-gradient(160deg, #3a3a3a 0%, #222 100%); }
+    .pg-cs-4 { background: linear-gradient(160deg, #888 0%, #666 100%); }
+
+    .quick-add-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.0);
+      transition: background 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .product-card:hover .quick-add-overlay {
+      background: rgba(0,0,0,0.4);
+    }
+
+    .size-selector {
+      padding: 12px;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .product-card:hover .size-selector { transform: translateY(0); }
+
+    .size-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .size-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.92);
+      border: none;
+      border-radius: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--black);
+      padding: 6px 2px;
+      cursor: crosshair;
+      text-align: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .size-btn:hover { background: var(--black); color: #fff; }
+
+    .add-btn {
+      width: 100%;
+      background: #fff;
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px;
+      border: none;
+      border-radius: 0;
+      cursor: crosshair;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .add-btn:hover { background: var(--red); color: #fff; }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--black);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      z-index: 2;
+    }
+
+    .product-badge.red { background: var(--red); }
+
+    .product-info { padding: 0 2px; }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      color: #fff;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      padding: 64px 40px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #fff; }
+
+    .footer-wordmark {
+      overflow: hidden;
+      padding: 0 0 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      line-height: 0.85;
+    }
+
+    .footer-wordmark-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(60px, 15vw, 200px);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.06);
+      display: block;
+      white-space: nowrap;
+      padding: 20px 32px 0;
+      line-height: 0.9;
+      user-select: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-socials a {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.2s;
+    }
+
+    .footer-socials a:hover { color: #fff; }
+
+    /* ─── SIZING GUIDE MODAL ───────────────────────────────────── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 600;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #fff;
+      width: 560px;
+      max-width: calc(100vw - 40px);
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: crosshair;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--black);
+      padding: 4px 6px;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--red); }
+
+    .modal-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+    }
+
+    .modal-tab {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 0;
+      margin-right: 28px;
+      cursor: crosshair;
+      border: none;
+      background: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .modal-tab.active {
+      color: var(--black);
+      border-bottom-color: var(--black);
+    }
+
+    .modal-body {
+      padding: 24px 28px 32px;
+    }
+
+    .modal-tab-panel { display: none; }
+    .modal-tab-panel.active { display: block; }
+
+    /* Measurements table */
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .size-table th {
+      background: var(--black);
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .size-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--black);
+    }
+
+    .size-table tr:nth-child(even) td {
+      background: var(--bg-light);
+    }
+
+    .size-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .modal-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-top: 16px;
+    }
+
+    /* How to measure content */
+    .measure-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .measure-item {
+      display: flex;
+      gap: 16px;
+    }
+
+    .measure-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      width: 24px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .measure-text-wrap {}
+
+    .measure-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .measure-desc {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* ─── SCROLL FADE IN ───────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up:nth-child(1) { transition-delay: 0s; }
+    .fade-up:nth-child(2) { transition-delay: 0.08s; }
+    .fade-up:nth-child(3) { transition-delay: 0.16s; }
+    .fade-up:nth-child(4) { transition-delay: 0.24s; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .cross-sell-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .pdp-panel {
+        padding: 32px 32px 32px 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-inner {
+        grid-template-columns: 1fr auto;
+        padding: 0 16px;
+      }
+
+      .nav-actions { gap: 12px; }
+
+      /* Stack PDP on mobile */
+      .pdp-grid {
+        display: block;
+      }
+
+      .pdp-panel {
+        position: static;
+        padding: 24px 20px 32px;
+        gap: 16px;
+      }
+
+      .breadcrumb {
+        padding: 12px 20px;
+      }
+
+      .pdp-title { font-size: 22px; }
+
+      .pdp-sizes {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+      }
+
+      .cross-sell {
+        padding: 48px 20px 64px;
+      }
+
+      .cross-sell-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 48px 20px 32px;
+        gap: 24px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 16px 20px;
+      }
+
+      .mobile-nav { display: flex; }
+      .mobile-menu { display: flex; }
+
+      body { padding-bottom: 52px; }
+      .announce-bar { height: 30px; }
+      .site-header { top: 30px; }
+      .site-header.pdp-mode { top: 0; }
+      .page-wrap { padding-top: calc(30px + 56px); }
+
+      .pdp-trust {
+        justify-content: center;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .pdp-sizes {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pdp-trust {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ ANNOUNCEMENT BAR ════════════════════════════════════ -->
+  <div class="announce-bar" role="marquee" aria-label="Announcements">
+    <div class="announce-track">
+      <span>FREE WORLDWIDE SHIPPING ON ORDERS OVER $150 &nbsp;—&nbsp; NEW DROP: SS26 COLLECTION NOW LIVE &nbsp;—&nbsp; FREE WORLDWIDE SHIPPING ON ORDERS OVER $150 &nbsp;—&nbsp; NEW DROP: SS26 COLLECTION NOW LIVE &nbsp;—&nbsp;</span>
+      <span>FREE WORLDWIDE SHIPPING ON ORDERS OVER $150 &nbsp;—&nbsp; NEW DROP: SS26 COLLECTION NOW LIVE &nbsp;—&nbsp; FREE WORLDWIDE SHIPPING ON ORDERS OVER $150 &nbsp;—&nbsp; NEW DROP: SS26 COLLECTION NOW LIVE &nbsp;—&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+  <header class="site-header pdp-mode" id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="CIPHERERROR Home">CIPHERERROR</a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#" class="nav-link">Shop All</a>
+        <a href="#" class="nav-link">Collection</a>
+        <a href="#" class="nav-link">Stocklist</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Track Your Order</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        </button>
+        <button class="nav-icon-btn" aria-label="Shopping bag" style="position:relative">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="bag-count" id="bag-count">1</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ MOBILE MENU ══════════════════════════════════════════ -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-logo">CIPHERERROR</span>
+      <button class="mobile-menu-close" id="menu-close-btn" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobile-menu-links">
+      <a href="#">Shop All</a>
+      <a href="#">Collection</a>
+      <a href="#">Stocklist</a>
+      <a href="#">About</a>
+      <a href="#">Track Your Order</a>
+    </nav>
+  </div>
+
+  <!-- ═══ PAGE CONTENT ════════════════════════════════════════ -->
+  <div class="page-wrap">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#">Shop All</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="bc-active">Cipher Cargo Jacket</span>
+    </nav>
+
+    <!-- ═══ MAIN PDP SECTION ══════════════════════════════════ -->
+    <section class="pdp-grid" aria-label="Product detail">
+
+      <!-- LEFT: Image Gallery -->
+      <div class="pdp-gallery" aria-label="Product images">
+        <div class="gallery-item">
+          <div class="gallery-fill gf-1"></div>
+          <span class="gallery-label">01 / Front</span>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-fill gf-2"></div>
+          <span class="gallery-label">02 / Back</span>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-fill gf-3"></div>
+          <span class="gallery-label">03 / Detail</span>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-fill gf-4"></div>
+          <span class="gallery-label">04 / Lifestyle</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Sticky Product Info Panel -->
+      <div class="pdp-panel" aria-label="Product information">
+
+        <!-- A. Kicker -->
+        <p class="pdp-kicker">SS26 Collection // CE-SS26-J001</p>
+
+        <!-- B. Title -->
+        <h1 class="pdp-title">Cipher Cargo Jacket</h1>
+
+        <!-- C. Price -->
+        <div class="pdp-price-row">
+          <span class="pdp-price">$285.00</span>
+          <span class="pdp-price-currency">USD</span>
+        </div>
+
+        <!-- D. Divider -->
+        <div class="pdp-divider"></div>
+
+        <!-- E. Color Selector -->
+        <div>
+          <p class="pdp-color-label">Color — <span id="color-name">Obsidian</span></p>
+          <div class="pdp-swatches" role="group" aria-label="Select color">
+            <button
+              class="swatch swatch-obsidian selected"
+              data-color="Obsidian"
+              aria-label="Obsidian (near-black)"
+              aria-pressed="true"
+              title="Obsidian"
+            ></button>
+            <button
+              class="swatch swatch-stone"
+              data-color="Stone"
+              aria-label="Stone (warm gray)"
+              aria-pressed="false"
+              title="Stone"
+            ></button>
+          </div>
+        </div>
+
+        <!-- F. Size Selector -->
+        <div>
+          <div class="pdp-size-header">
+            <span class="pdp-size-label">Size</span>
+            <a href="#" class="pdp-size-guide-link" id="size-guide-link" aria-haspopup="dialog">Size Guide</a>
+          </div>
+          <div class="pdp-sizes" id="pdp-sizes" role="group" aria-label="Select size">
+            <button class="pdp-size-btn" data-size="XS">XS</button>
+            <button class="pdp-size-btn" data-size="S">S</button>
+            <button class="pdp-size-btn oos" data-size="M" aria-disabled="true" title="Out of stock">M</button>
+            <button class="pdp-size-btn" data-size="L">L</button>
+            <button class="pdp-size-btn" data-size="XL">XL</button>
+            <button class="pdp-size-btn" data-size="XXL">XXL</button>
+          </div>
+        </div>
+
+        <!-- G. Stock indicator -->
+        <div class="pdp-stock" aria-live="polite">
+          <span class="pdp-stock-dot" aria-hidden="true"></span>
+          Low Stock — Only 3 Left
+        </div>
+
+        <!-- H. Add to Cart -->
+        <button class="pdp-atc" id="atc-btn" aria-label="Add to cart">
+          <span class="atc-text">ADD TO CART — SELECT SIZE</span>
+          <span class="atc-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- I. Express Checkout -->
+        <p class="pdp-or">— OR —</p>
+        <button class="pdp-shoppay" aria-label="Buy with Shop Pay">
+          <span aria-hidden="true">⚡</span>
+          Buy with Shop Pay
+        </button>
+
+        <!-- J. Accordion -->
+        <div class="pdp-accordion" id="pdp-accordion">
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              Product Details
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body" role="region">
+              <p class="accordion-content">Oversized silhouette with dropped shoulders. Features six cargo pockets with magnetic closures, adjustable hem drawcord, and internal zip pocket. Finished with ciphererror tonal embroidery at chest.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              Sizing &amp; Fit
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body" role="region">
+              <p class="accordion-content">Model is 6'1" wearing size M. This style runs true to size with an intentionally oversized fit. For a relaxed look, go true to size. For a more fitted look, size down.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              Materials
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body" role="region">
+              <p class="accordion-content">Shell: 100% Cotton Canvas (320gsm). Lining: 100% Recycled Polyester. Hardware: Matte Black YKK Zippers. Wash: Cold, hang dry. Do not tumble dry.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              Shipping &amp; Returns
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body" role="region">
+              <p class="accordion-content">Free standard shipping on orders over $150. Express (2–3 days): $18. Free returns within 30 days — items must be unworn with tags attached. Final sale items cannot be returned.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- K. Trust Badges -->
+        <div class="pdp-trust" aria-label="Trust indicators">
+          <span class="trust-item">🔒 Secure Checkout</span>
+          <span class="trust-item">♻ Sustainable Materials</span>
+          <span class="trust-item">🚚 Free Returns</span>
+        </div>
+
+      </div>
+      <!-- /pdp-panel -->
+
+    </section>
+    <!-- /pdp-grid -->
+
+    <!-- ═══ TICKER STRIP ═══════════════════════════════════════ -->
+    <div class="ticker-strip" aria-hidden="true">
+      <div class="ticker-track">
+        <span>CIPHER CARGO JACKET <em>—</em> SS26 <em>—</em> OBSIDIAN <em>—</em> 320GSM CANVAS <em>—</em> MAGNETIC CLOSURES <em>—</em> YKK HARDWARE <em>—</em> CIPHER CARGO JACKET <em>—</em> SS26 <em>—</em> OBSIDIAN <em>—</em> 320GSM CANVAS <em>—</em> MAGNETIC CLOSURES <em>—</em> YKK HARDWARE <em>—</em></span>
+        <span>CIPHER CARGO JACKET <em>—</em> SS26 <em>—</em> OBSIDIAN <em>—</em> 320GSM CANVAS <em>—</em> MAGNETIC CLOSURES <em>—</em> YKK HARDWARE <em>—</em> CIPHER CARGO JACKET <em>—</em> SS26 <em>—</em> OBSIDIAN <em>—</em> 320GSM CANVAS <em>—</em> MAGNETIC CLOSURES <em>—</em> YKK HARDWARE <em>—</em></span>
+      </div>
+    </div>
+
+    <!-- ═══ COMPLETE THE LOOK ══════════════════════════════════ -->
+    <section class="cross-sell" aria-label="Complete the look">
+      <div class="section-header">
+        <span class="section-label">Complete the Look</span>
+        <div class="section-rule"></div>
+      </div>
+      <p class="cross-sell-subtitle">Styled with the Cipher Cargo Jacket</p>
+
+      <div class="cross-sell-grid">
+
+        <!-- Card 1 -->
+        <article class="product-card fade-up">
+          <div class="product-img">
+            <div class="product-img-fill pg-cs-1"></div>
+            <span class="product-badge">SS26</span>
+            <div class="quick-add-overlay" aria-label="Quick add options">
+              <div class="size-selector">
+                <div class="size-row" role="group" aria-label="Select size">
+                  <button class="size-btn">XS</button>
+                  <button class="size-btn">S</button>
+                  <button class="size-btn">M</button>
+                  <button class="size-btn">L</button>
+                  <button class="size-btn">XL</button>
+                </div>
+                <button class="add-btn">Quick Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Error State Hoodie</p>
+            <div class="product-meta">
+              <span class="product-price">$195.00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="product-card fade-up">
+          <div class="product-img">
+            <div class="product-img-fill pg-cs-2"></div>
+            <div class="quick-add-overlay" aria-label="Quick add options">
+              <div class="size-selector">
+                <div class="size-row" role="group" aria-label="Select size">
+                  <button class="size-btn">XS</button>
+                  <button class="size-btn">S</button>
+                  <button class="size-btn">M</button>
+                  <button class="size-btn">L</button>
+                  <button class="size-btn">XL</button>
+                </div>
+                <button class="add-btn">Quick Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Signal Noise Tee</p>
+            <div class="product-meta">
+              <span class="product-price">$85.00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="product-card fade-up">
+          <div class="product-img">
+            <div class="product-img-fill pg-cs-3"></div>
+            <span class="product-badge red">Low Stock</span>
+            <div class="quick-add-overlay" aria-label="Quick add options">
+              <div class="size-selector">
+                <div class="size-row" role="group" aria-label="Select size">
+                  <button class="size-btn">XS</button>
+                  <button class="size-btn">S</button>
+                  <button class="size-btn">M</button>
+                  <button class="size-btn">L</button>
+                  <button class="size-btn">XL</button>
+                </div>
+                <button class="add-btn">Quick Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Null Value Pants</p>
+            <div class="product-meta">
+              <span class="product-price">$245.00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="product-card fade-up">
+          <div class="product-img">
+            <div class="product-img-fill pg-cs-4"></div>
+            <div class="quick-add-overlay" aria-label="Quick add options">
+              <div class="size-selector">
+                <div class="size-row" role="group" aria-label="Select size">
+                  <button class="size-btn">OS</button>
+                </div>
+                <button class="add-btn">Quick Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Glitch Cap</p>
+            <div class="product-meta">
+              <span class="product-price">$65.00</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+  <!-- /page-wrap -->
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <p class="footer-col-title">Shop</p>
+        <ul class="footer-links">
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">SS26 Collection</a></li>
+          <li><a href="#">Jackets</a></li>
+          <li><a href="#">Tees &amp; Tops</a></li>
+          <li><a href="#">Bottoms</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Info</p>
+        <ul class="footer-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Stockists</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Support</p>
+        <ul class="footer-links">
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Returns &amp; Exchanges</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">
+      <span class="footer-wordmark-text">CIPHERERROR</span>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 CIPHERERROR. All Rights Reserved.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Twitter/X">X (Twitter)</a>
+        <a href="#" aria-label="TikTok">TikTok</a>
+        <a href="#" aria-label="Pinterest">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ MOBILE BOTTOM NAV ══════════════════════════════════════ -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner">
+      <button class="mobile-nav-item" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </button>
+      <button class="mobile-nav-item active" aria-label="Shop">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Shop
+      </button>
+      <button class="mobile-nav-item" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        Search
+      </button>
+      <button class="mobile-nav-item" aria-label="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Account
+      </button>
+      <button class="mobile-nav-item" style="position:relative" aria-label="Bag">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Bag
+        <span style="position:absolute;top:2px;right:14px;background:#E8000D;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;" id="mobile-bag-count">1</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ SIZING GUIDE MODAL ════════════════════════════════════ -->
+  <div class="modal-backdrop" id="size-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-panel" id="modal-panel">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title-text">Sizing Guide</span>
+        <button class="modal-close" id="modal-close-btn" aria-label="Close sizing guide">×</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" role="tab" aria-selected="true" data-panel="measurements">Measurements</button>
+        <button class="modal-tab" role="tab" aria-selected="false" data-panel="how-to">How to Measure</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Measurements -->
+        <div class="modal-tab-panel active" id="panel-measurements" role="tabpanel">
+          <table class="size-table" aria-label="Size measurements in centimeters">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Chest</th>
+                <th>Shoulder</th>
+                <th>Length</th>
+                <th>Sleeve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>XS</td><td>96cm</td><td>46cm</td><td>68cm</td><td>62cm</td></tr>
+              <tr><td>S</td><td>102cm</td><td>48cm</td><td>70cm</td><td>63cm</td></tr>
+              <tr><td>M</td><td>108cm</td><td>50cm</td><td>72cm</td><td>64cm</td></tr>
+              <tr><td>L</td><td>114cm</td><td>52cm</td><td>74cm</td><td>65cm</td></tr>
+              <tr><td>XL</td><td>120cm</td><td>54cm</td><td>76cm</td><td>66cm</td></tr>
+              <tr><td>XXL</td><td>126cm</td><td>56cm</td><td>78cm</td><td>67cm</td></tr>
+            </tbody>
+          </table>
+          <p class="modal-note">All measurements are in centimeters and taken flat.</p>
+        </div>
+
+        <!-- Tab 2: How to Measure -->
+        <div class="modal-tab-panel" id="panel-how-to" role="tabpanel">
+          <div class="measure-content">
+            <div class="measure-item">
+              <span class="measure-num">01</span>
+              <div class="measure-text-wrap">
+                <p class="measure-label">Chest</p>
+                <p class="measure-desc">Measure around the fullest part of your chest, keeping the tape horizontal under your armpits.</p>
+              </div>
+            </div>
+            <div class="measure-item">
+              <span class="measure-num">02</span>
+              <div class="measure-text-wrap">
+                <p class="measure-label">Shoulder</p>
+                <p class="measure-desc">Measure from the outer edge of one shoulder to the other across the back.</p>
+              </div>
+            </div>
+            <div class="measure-item">
+              <span class="measure-num">03</span>
+              <div class="measure-text-wrap">
+                <p class="measure-label">Length</p>
+                <p class="measure-desc">Measure from the highest point of the shoulder down to the hem at the back.</p>
+              </div>
+            </div>
+            <div class="measure-item">
+              <span class="measure-num">04</span>
+              <div class="measure-text-wrap">
+                <p class="measure-label">Sleeve</p>
+                <p class="measure-desc">Measure from the shoulder seam to the end of the sleeve cuff with arm relaxed at your side.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ JAVASCRIPT ════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── 1. Header scroll behavior ─────────────────────────────
+       On PDP the header already has pdp-mode (white bg).
+       We only update top position when announcement bar scrolls out. */
+    const header = document.getElementById('site-header');
+
+    /* ── 2. Mobile menu ─────────────────────────────────────── */
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu   = document.getElementById('mobile-menu');
+    const menuCloseBtn = document.getElementById('menu-close-btn');
+
+    const openMenu = () => {
+      mobileMenu.style.display = 'flex';
+      requestAnimationFrame(() => mobileMenu.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { mobileMenu.style.display = 'none'; }, 350);
+    };
+
+    hamburgerBtn.addEventListener('click', openMenu);
+    menuCloseBtn.addEventListener('click', closeMenu);
+    mobileMenu.addEventListener('click', (e) => { if (e.target === mobileMenu) closeMenu(); });
+
+    /* ── 3. Color swatch selection ──────────────────────────── */
+    const swatches    = document.querySelectorAll('.swatch');
+    const colorName   = document.getElementById('color-name');
+
+    swatches.forEach(sw => {
+      sw.addEventListener('click', () => {
+        swatches.forEach(s => {
+          s.classList.remove('selected');
+          s.setAttribute('aria-pressed', 'false');
+        });
+        sw.classList.add('selected');
+        sw.setAttribute('aria-pressed', 'true');
+        colorName.textContent = sw.dataset.color;
+      });
+    });
+
+    /* ── 4. Size selection ──────────────────────────────────── */
+    const sizesContainer = document.getElementById('pdp-sizes');
+    const sizeBtns       = sizesContainer.querySelectorAll('.pdp-size-btn:not(.oos)');
+    const atcBtn         = document.getElementById('atc-btn');
+    const atcText        = atcBtn.querySelector('.atc-text');
+    let   selectedSize   = null;
+
+    sizeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Deselect all
+        sizesContainer.querySelectorAll('.pdp-size-btn').forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+        selectedSize = btn.dataset.size;
+        atcText.textContent = 'ADD TO CART';
+        atcBtn.setAttribute('aria-label', `Add ${selectedSize} to cart`);
+      });
+    });
+
+    /* ── 5. Add to Cart ─────────────────────────────────────── */
+    const bagCount       = document.getElementById('bag-count');
+    const mobileBagCount = document.getElementById('mobile-bag-count');
+
+    atcBtn.addEventListener('click', () => {
+      if (!selectedSize) {
+        // Flash size row
+        sizesContainer.classList.add('error-flash');
+        atcBtn.classList.add('no-size');
+        setTimeout(() => {
+          sizesContainer.classList.remove('error-flash');
+          atcBtn.classList.remove('no-size');
+        }, 600);
+        return;
+      }
+
+      // Success state
+      atcBtn.classList.add('added');
+      atcText.textContent = 'ADDED TO BAG ✓';
+      atcBtn.querySelector('.atc-arrow').style.display = 'none';
+
+      // Increment bag count
+      const currentCount = parseInt(bagCount.textContent) || 0;
+      const newCount = currentCount + 1;
+      bagCount.textContent = newCount;
+      mobileBagCount.textContent = newCount;
+
+      // Reset after 2s
+      setTimeout(() => {
+        atcBtn.classList.remove('added');
+        atcText.textContent = 'ADD TO CART';
+        atcBtn.querySelector('.atc-arrow').style.display = '';
+        atcBtn.setAttribute('aria-label', `Add ${selectedSize} to cart`);
+      }, 2000);
+    });
+
+    /* ── 6. Accordion ───────────────────────────────────────── */
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    accordionItems.forEach(item => {
+      const headerBtn = item.querySelector('.accordion-header');
+      headerBtn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+
+        // Close all (allow multiple open by removing this block if preferred)
+        accordionItems.forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+        });
+
+        // Toggle clicked item
+        if (!isOpen) {
+          item.classList.add('open');
+          headerBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ── 7. Sizing Guide Modal ──────────────────────────────── */
+    const sizeModal     = document.getElementById('size-modal');
+    const modalPanel    = document.getElementById('modal-panel');
+    const sizeGuideLink = document.getElementById('size-guide-link');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalTabs     = document.querySelectorAll('.modal-tab');
+
+    // Focus trap helpers
+    const getFocusableEls = (el) =>
+      Array.from(el.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter(e => !e.disabled && e.offsetParent !== null);
+
+    const openModal = () => {
+      sizeModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
+    };
+
+    const closeModal = () => {
+      sizeModal.classList.remove('open');
+      document.body.style.overflow = '';
+      sizeGuideLink.focus();
+    };
+
+    sizeGuideLink.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+    modalCloseBtn.addEventListener('click', closeModal);
+    sizeModal.addEventListener('click', (e) => { if (e.target === sizeModal) closeModal(); });
+
+    // ESC key closes modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sizeModal.classList.contains('open')) closeModal();
+    });
+
+    // Focus trap
+    sizeModal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = getFocusableEls(modalPanel);
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Modal tab switching
+    modalTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        modalTabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const panelId = 'panel-' + tab.dataset.panel;
+        document.querySelectorAll('.modal-tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(panelId).classList.add('active');
+      });
+    });
+
+    /* ── 8. Scroll fade-up ──────────────────────────────────── */
+    const fadeEls = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* ── 9. Quick-add on cross-sell cards ───────────────────── */
+    document.querySelectorAll('.size-selector').forEach(selector => {
+      selector.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selector.querySelectorAll('.size-btn').forEach(b => {
+            b.style.background = '';
+            b.style.color = '';
+          });
+          btn.style.background = '#000';
+          btn.style.color = '#fff';
+        });
+      });
+
+      const addBtn = selector.querySelector('.add-btn');
+      if (addBtn) {
+        addBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const selected = selector.querySelector('.size-btn[style*="background"]');
+          if (!selected) {
+            const row = selector.querySelector('.size-row');
+            row.style.outline = '1px solid #E8000D';
+            setTimeout(() => { row.style.outline = ''; }, 600);
+            return;
+          }
+          addBtn.textContent = 'Added ✓';
+          addBtn.style.background = '#1a6a1a';
+          addBtn.style.color = '#fff';
+          // Increment all bag counts
+          [bagCount, mobileBagCount].forEach(b => {
+            b.textContent = (parseInt(b.textContent) || 0) + 1;
+          });
+          setTimeout(() => {
+            addBtn.textContent = 'Quick Add';
+            addBtn.style.background = '';
+            addBtn.style.color = '';
+          }, 1800);
+        });
+      }
+    });
+
+    /* ── 10. Mobile nav active state ────────────────────────── */
+    const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+    mobileNavItems.forEach(item => {
+      item.addEventListener('click', () => {
+        mobileNavItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
